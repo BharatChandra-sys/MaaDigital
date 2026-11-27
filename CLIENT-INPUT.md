@@ -29,4 +29,4 @@ Every placeholder on the site shows its own shot brief. In short:
 
 ## Launch switches (Vercel environment variables)
 - `NEXT_PUBLIC_SITE_URL=https://<domain>`
-- `NEXT_PUBLIC_ALLOW_INDEXING=true`: **only** after the items above are done. Until then every page is `noindex` and robots.txt disallows crawling.
+- Indexing is ON by default. Set `NEXT_PUBLIC_ALLOW_INDEXING=false` only to hide the site from search engines.

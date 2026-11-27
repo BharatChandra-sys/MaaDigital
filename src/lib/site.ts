@@ -52,10 +52,10 @@ export const siteUrl = (
 ).replace(/\/$/, "");
 
 /**
- * Indexing stays OFF until the client has confirmed NAP details and the domain.
- * Set NEXT_PUBLIC_ALLOW_INDEXING=true in Vercel at launch.
+ * Public and indexable by default.
+ * Set NEXT_PUBLIC_ALLOW_INDEXING=false (e.g. on a staging copy) to hide the site from search engines.
  */
-export const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
+export const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING !== "false";
 
 export const fullAddress = [
   site.address.street,
