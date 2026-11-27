@@ -11,7 +11,6 @@ Edit **`src/lib/site.ts`** for business facts and **`src/lib/services.ts`** / **
 - [ ] Opening hours (`hours`)
 - [ ] Instagram / Facebook URLs, if any
 - [ ] Are the "MAA Digital Graphics" (IndiaMART) or "Maa Digitals" (Facebook) listings this business?
-- [ ] Domain name → set `NEXT_PUBLIC_SITE_URL` in Vercel
 
 ## Content to confirm → `src/lib/services.ts`, `src/lib/home.ts`
 - [ ] Each service's "Common uses" and "Typical materials" lists
@@ -28,5 +27,4 @@ Every placeholder on the site shows its own shot brief. In short:
 - Captions: service · material · area (e.g. "LED Signage · Acrylic letters · Kukatpally")
 
 ## Launch switches (Vercel environment variables)
-- `NEXT_PUBLIC_SITE_URL=https://<domain>`
 - Indexing is ON by default. Set `NEXT_PUBLIC_ALLOW_INDEXING=false` only to hide the site from search engines.

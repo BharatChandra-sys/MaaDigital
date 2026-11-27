@@ -44,12 +44,8 @@ export const site = {
   },
 } as const;
 
-export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000")
-).replace(/\/$/, "");
+/** Canonical production origin (apex, HTTPS). Override with NEXT_PUBLIC_SITE_URL only if the domain changes. */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://maadigitalprintsigns.com").replace(/\/$/, "");
 
 /**
  * Public and indexable by default.
