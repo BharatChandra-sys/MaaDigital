@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MAA Digital Print & Sign: website
 
-## Getting Started
+Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS 4. Fully static, no backend.
 
-First, run the development server:
-
+## Run
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build (fails if any page stops being static)
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
+| What | File |
+|---|---|
+| Business facts (address, phone, WhatsApp, hours, map) | `src/lib/site.ts` |
+| Service pages content (5 pages / 8 services) | `src/lib/services.ts` |
+| Homepage content | `src/lib/home.ts` |
+| Logo (temporary wordmark) | `src/components/Logo.tsx` |
+| Colours / type | `src/app/globals.css` |
+| Structured data (LocalBusiness, Service, FAQ, Breadcrumb) | `src/lib/schema.ts` |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Adding photos:** put files in `public/work/`, then set `src` and `caption` on the matching shot in `services.ts` / `home.ts`. Placeholders swap to real images automatically.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy (Vercel)
+1. Import the GitHub repo in Vercel. Framework preset: Next.js, root directory: `/` (defaults work, no extra config).
+2. Set `NEXT_PUBLIC_SITE_URL=https://<domain>`.
+3. When everything in `CLIENT-INPUT.md` is done, set `NEXT_PUBLIC_ALLOW_INDEXING=true` and redeploy. Until then the site is `noindex` and robots.txt blocks crawling.
+4. Submit `https://<domain>/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `CLIENT-INPUT.md` for everything still needed from the client, and `docs/` for the research report and colour palette.
